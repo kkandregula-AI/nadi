@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NADI">
+  <meta name="description" content="NADI - AI Career Pathfinder. Discover which AI role fits you, analyze skill gaps, and explore salary data.">
+  <meta name="keywords" content="AI career, machine learning, prompt engineering, AI ethics, AI policy, career pathfinder">
+  <meta name="author" content="Krishnamurthy Kandregula">
+
+  <title>NADI - AI Career Pathfinder</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="72x72" href="icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="96x96" href="icon-96x96.png">
+  <link rel="apple-touch-icon" sizes="128x128" href="icon-128x128.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="384x384" href="icon-384x384.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="icon-512x512.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0B0F19;
+      --bg-card: #111827;
+      --bg-elevated: #1A2236;
+      --accent-cyan: #06B6D4;
+      --accent-violet: #8B5CF6;
+      --accent-rose: #F43F5E;
+      --accent-amber: #F59E0B;
+      --accent-emerald: #10B981;
+      --text-primary: #F9FAFB;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --border-subtle: #1F2937;
+      --gradient-hero: linear-gradient(135deg, #06B6D4 0%, #8B5CF6 50%, #F43F5E 100%);
+      --gradient-card: linear-gradient(145deg, rgba(6,182,212,0.08) 0%, rgba(139,92,246,0.08) 100%);
+      --shadow-glow: 0 0 40px rgba(6,182,212,0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    .nadi-app {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 80px 24px 60px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at 30% 20%, rgba(6,182,212,0.12) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(139,92,246,0.10) 0%, transparent 50%),
+                  radial-gradient(ellipse at 50% 50%, rgba(244,63,94,0.06) 0%, transparent 60%);
+      animation: heroPulse 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes heroPulse {
+      0%,100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+      50% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: var(--gradient-card);
+      border: 1px solid rgba(6,182,212,0.3);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-cyan);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .hero-badge .pulse {
+      width: 8px; height: 8px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .gradient-text {
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--gradient-hero);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-glow);
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary:hover, .btn-primary:active { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(6,182,212,0.3); }
+    .btn-secondary {
+      padding: 14px 32px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-secondary:hover, .btn-secondary:active { background: var(--bg-elevated); border-color: var(--accent-violet); }
+
+    /* NAV */
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 0 24px 40px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(to bottom, var(--bg-deep) 80%, transparent);
+      padding-top: 16px;
+    }
+    .nav-pill {
+      padding: 10px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 100px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-pill:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .nav-pill.active { background: var(--gradient-card); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    /* SECTIONS */
+    .section { display: none; padding: 0 24px 60px; max-width: 1200px; margin: 0 auto; }
+    .section.active { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-header p { color: var(--text-secondary); font-size: 1.05rem; }
+
+    /* DECISION TREE */
+    .decision-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .decision-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-hero);
+    }
+    .progress-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 32px;
+    }
+    .progress-dot {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-elevated);
+      border-radius: 2px;
+      transition: all 0.4s ease;
+    }
+    .progress-dot.active { background: var(--accent-cyan); }
+    .progress-dot.done { background: var(--accent-emerald); }
+    .question-text {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      line-height: 1.4;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .option-btn {
+      padding: 16px 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-btn:hover { background: rgba(6,182,212,0.08); border-color: var(--accent-cyan); transform: translateX(4px); }
+    .option-btn .opt-icon { font-size: 20px; }
+    .result-card {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .result-emoji { font-size: 4rem; margin-bottom: 16px; }
+    .result-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .result-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .result-tags {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .result-tag {
+      padding: 6px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--accent-cyan);
+    }
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ROLE CARDS */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .role-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .role-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 12px 40px rgba(6,182,212,0.1);
+    }
+    .role-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-hero);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .role-card:hover::after { opacity: 1; }
+    .role-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .role-card:nth-child(1) .role-icon { background: rgba(6,182,212,0.12); }
+    .role-card:nth-child(2) .role-icon { background: rgba(139,92,246,0.12); }
+    .role-card:nth-child(3) .role-icon { background: rgba(244,63,94,0.12); }
+    .role-card:nth-child(4) .role-icon { background: rgba(16,185,129,0.12); }
+    .role-card:nth-child(5) .role-icon { background: rgba(245,158,11,0.12); }
+    .role-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .role-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .role-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .role-meta span { display: flex; align-items: center; gap: 4px; }
+
+    /* SKILL GAP ANALYZER */
+    .analyzer-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    @media (max-width: 768px) { .analyzer-container { grid-template-columns: 1fr; } }
+
+    .analyzer-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .analyzer-panel h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+    .skill-checkbox:hover { background: rgba(6,182,212,0.06); }
+    .skill-checkbox input {
+      width: 18px; height: 18px;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+    .analyzer-results {
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      border-left: 3px solid var(--accent-cyan);
+    }
+    .analyzer-results h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--accent-cyan);
+    }
+    .gap-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .gap-item:last-child { border-bottom: none; }
+    .gap-priority {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .priority-high { background: rgba(244,63,94,0.15); color: var(--accent-rose); }
+    .priority-med { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+    .priority-low { background: rgba(16,185,129,0.15); color: var(--accent-emerald); }
+
+    /* SALARY DATA */
+    .salary-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .salary-tab {
+      padding: 10px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 100px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .salary-tab.active { background: var(--gradient-card); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .salary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .salary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s;
+    }
+    .salary-card:hover { border-color: var(--accent-violet); }
+    .salary-role {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .salary-range {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .salary-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .growth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      background: rgba(16,185,129,0.12);
+      color: var(--accent-emerald);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* RESOURCES */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .resource-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 22px;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .resource-card:hover { border-color: var(--accent-violet); transform: translateY(-2px); }
+    .resource-type {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .type-series { background: rgba(6,182,212,0.12); color: var(--accent-cyan); }
+    .type-course { background: rgba(139,92,246,0.12); color: var(--accent-violet); }
+    .type-book { background: rgba(245,158,11,0.12); color: var(--accent-amber); }
+    .type-tool { background: rgba(16,185,129,0.12); color: var(--accent-emerald); }
+    .resource-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .resource-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+    /* DISCLAIMER */
+    .disclaimer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px 24px;
+      max-width: 900px;
+      margin: 0 auto 40px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .disclaimer strong { color: var(--text-secondary); }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-tagline {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .footer-credit {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .footer-credit .highlight {
+      color: var(--accent-cyan);
+      font-weight: 500;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent-cyan); }
+
+    /* PARTICLES CANVAS */
+    #particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .nadi-app > * { position: relative; z-index: 1; }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .hero { padding: 60px 16px 40px; }
+      .decision-card { padding: 24px; }
+      .section { padding: 0 16px 40px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .nav-pills { padding-left: 12px; padding-right: 12px; }
+    }
+
+    /* Install prompt */
+    .install-prompt {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-card);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 16px;
+      padding: 16px 24px;
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(6,182,212,0.2);
+      align-items: center;
+      gap: 16px;
+      animation: slideUp 0.4s ease;
+    }
+    @keyframes slideUp { from { transform: translateX(-50%) translateY(100px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
+    .install-prompt.show { display: flex; }
+    .install-prompt span { font-size: 14px; font-weight: 500; }
+    .install-prompt button {
+      padding: 8px 20px;
+      background: var(--accent-cyan);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .install-prompt .close-btn {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px;
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="nadi-app">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="pulse"></span>
+        Live Career Intelligence
+      </div>
+      <h1>NADI — <span class="gradient-text">AI Career Pathfinder</span></h1>
+      <p class="hero-subtitle">Navigate from curiosity to career. Discover which AI role fits your brain, map your learning path, and close the gap between where you are and where the industry needs you.</p>
+      <div class="hero-cta-row">
+        <button class="btn-primary" onclick="showSection('finder')">🎯 Find My Role</button>
+        <button class="btn-secondary" onclick="showSection('analyzer')">📊 Analyze My Skills</button>
+      </div>
+    </section>
+
+    <!-- NAV -->
+    <nav class="nav-pills">
+      <button class="nav-pill active" data-target="finder" onclick="showSection('finder')">Role Finder</button>
+      <button class="nav-pill" data-target="roles" onclick="showSection('roles')">Career Paths</button>
+      <button class="nav-pill" data-target="analyzer" onclick="showSection('analyzer')">Skill Gap</button>
+      <button class="nav-pill" data-target="salary" onclick="showSection('salary')">Salaries</button>
+      <button class="nav-pill" data-target="resources" onclick="showSection('resources')">Resources</button>
+    </nav>
+
+    <!-- SECTION: ROLE FINDER -->
+    <section id="finder" class="section active">
+      <div class="section-header">
+        <h2>🎯 What AI Role Fits You?</h2>
+        <p>Answer 5 questions. Get your personalized AI career match.</p>
+      </div>
+      <div class="decision-card" id="decisionCard">
+        <div class="progress-bar" id="progressBar"></div>
+        <div id="questionArea"></div>
+      </div>
+    </section>
+
+    <!-- SECTION: CAREER PATHS -->
+    <section id="roles" class="section">
+      <div class="section-header">
+        <h2>🗺️ AI Career Landscape</h2>
+        <p>Explore the major paths, required skills, and where each one leads.</p>
+      </div>
+      <div class="roles-grid">
+        <div class="role-card" onclick="showRoleDetail('researcher')">
+          <div class="role-icon">🔬</div>
+          <h3>AI Research Scientist</h3>
+          <p>Pushes the frontier of AI through novel algorithms, deep learning theory, and academic publication. The architects of tomorrow's models.</p>
+          <div class="role-meta">
+            <span>📚 PhD preferred</span>
+            <span>⏱️ 5–8 yrs</span>
+          </div>
+        </div>
+        <div class="role-card" onclick="showRoleDetail('mle')">
+          <div class="role-icon">⚙️</div>
+          <h3>Machine Learning Engineer</h3>
+          <p>Brings models to production. Builds pipelines, optimizes inference, and ensures AI systems scale reliably in the real world.</p>
+          <div class="role-meta">
+            <span>📚 BS/MS</span>
+            <span>⏱️ 3–6 yrs</span>
+          </div>
+        </div>
+        <div class="role-card" onclick="showRoleDetail('prompt')">
+          <div class="role-icon">💬</div>
+          <h3>Prompt Engineer</h3>
+          <p>Crafts the interface between humans and LLMs. Designs prompts, evaluates outputs, and tunes model behavior for specific tasks.</p>
+          <div class="role-meta">
+            <span>📚 Any background</span>
+            <span>⏱️ 1–3 yrs</span>
+          </div>
+        </div>
+        <div class="role-card" onclick="showRoleDetail('ethics')">
+          <div class="role-icon">⚖️</div>
+          <h3>AI Ethics Specialist</h3>
+          <p>Evaluates fairness, bias, and societal impact. Ensures AI development aligns with human values and regulatory frameworks.</p>
+          <div class="role-meta">
+            <span>📚 Multi-disciplinary</span>
+            <span>⏱️ 3–5 yrs</span>
+          </div>
+        </div>
+        <div class="role-card" onclick="showRoleDetail('policy')">
+          <div class="role-icon">🏛️</div>
+          <h3>AI Policy Analyst</h3>
+          <p>Shapes governance and regulation. Bridges technical capabilities with legal, social, and geopolitical implications of AI.</p>
+          <div class="role-meta">
+            <span>📚 Policy/Law + Tech</span>
+            <span>⏱️ 4–7 yrs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SKILL GAP ANALYZER -->
+    <section id="analyzer" class="section">
+      <div class="section-header">
+        <h2>📊 Skill Gap Analyzer</h2>
+        <p>Check what you already know. We'll show you exactly what to learn next.</p>
+      </div>
+      <div class="analyzer-container">
+        <div class="analyzer-panel">
+          <h3>✅ Skills I Have</h3>
+          <div id="skillsHave"></div>
+        </div>
+        <div class="analyzer-panel">
+          <h3>🎯 Target Role</h3>
+          <div style="margin-bottom:16px;">
+            <select id="targetRole" onchange="analyzeGap()" style="width:100%;padding:12px 14px;background:var(--bg-deep);border:1px solid var(--border-subtle);border-radius:10px;color:var(--text-primary);font-size:14px;font-family:'Inter',sans-serif;">
+              <option value="researcher">AI Research Scientist</option>
+              <option value="mle">Machine Learning Engineer</option>
+              <option value="prompt">Prompt Engineer</option>
+              <option value="ethics">AI Ethics Specialist</option>
+              <option value="policy">AI Policy Analyst</option>
+            </select>
+          </div>
+          <div class="analyzer-results" id="gapResults">
+            <h4>Select your skills to see the gap</h4>
+            <p style="color:var(--text-muted);font-size:13px;">Check skills on the left, then choose a target role.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SALARY DATA -->
+    <section id="salary" class="section">
+      <div class="section-header">
+        <h2>💰 Salary & Growth Data</h2>
+        <p>Compensation ranges and demand trends by region and experience.</p>
+      </div>
+      <div class="salary-tabs">
+        <button class="salary-tab active" onclick="showSalaryRegion('us')">🇺🇸 United States</button>
+        <button class="salary-tab" onclick="showSalaryRegion('eu')">🇪🇺 Europe</button>
+        <button class="salary-tab" onclick="showSalaryRegion('in')">🇮🇳 India</button>
+        <button class="salary-tab" onclick="showSalaryRegion('remote')">🌐 Remote</button>
+      </div>
+      <div class="salary-grid" id="salaryGrid"></div>
+    </section>
+
+    <!-- SECTION: RESOURCES -->
+    <section id="resources" class="section">
+      <div class="section-header">
+        <h2>📚 Learning Resources</h2>
+        <p>Curated paths from the NADI Education Series and trusted external sources.</p>
+      </div>
+      <div class="resources-grid" id="resourcesGrid"></div>
+    </section>
+
+    <!-- DISCLAIMER -->
+    <div class="disclaimer">
+      <strong>⚠️ Disclaimer:</strong> NADI — AI Career Pathfinder is an educational and exploratory tool designed to help students and professionals navigate AI career options. All salary figures are aggregated estimates based on publicly available data (Glassdoor, Levels.fyi, LinkedIn Salary Insights) and may vary significantly by company, location, and individual negotiation. Career recommendations are algorithmic suggestions, not professional career counseling. Always verify current market conditions and consult with industry mentors before making major career decisions. This tool does not guarantee employment outcomes.
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-brand">NADI</div>
+      <div class="footer-tagline">Navigate. Analyze. Decide. Impact.</div>
+      <div class="footer-credit">
+        <span class="highlight">Architected by Krishnamurthy Kandregula</span> · Made with intelligence by <span class="highlight">Kimi</span><br>
+        Built for the next generation of AI talent.
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showSection('finder')">Role Finder</a>
+        <a href="#" onclick="showSection('analyzer')">Skill Analyzer</a>
+        <a href="#" onclick="showSection('salary')">Salaries</a>
+        <a href="#" onclick="showSection('resources')">Resources</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Install Prompt -->
+  <div class="install-prompt" id="installPrompt">
+    <span>📲 Add NADI to your home screen</span>
+    <button onclick="installApp()">Install</button>
+    <button class="close-btn" onclick="dismissInstall()">✕</button>
+  </div>
+
+  <script>
+    // ── SERVICE WORKER REGISTRATION ──
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then((reg) => console.log('NADI: SW registered', reg.scope))
+          .catch((err) => console.log('NADI: SW failed', err));
+      });
+    }
+
+    // ── INSTALL PROMPT ──
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      setTimeout(() => {
+        document.getElementById('installPrompt').classList.add('show');
+      }, 3000);
+    });
+
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choice) => {
+          if (choice.outcome === 'accepted') {
+            console.log('NADI: User installed app');
+          }
+          deferredPrompt = null;
+          document.getElementById('installPrompt').classList.remove('show');
+        });
+      }
+    }
+
+    function dismissInstall() {
+      document.getElementById('installPrompt').classList.remove('show');
+    }
+
+    // ── PARTICLES ──
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.3;
+        this.vy = (Math.random() - 0.5) * 0.3;
+        this.size = Math.random() * 2 + 0.5;
+        this.opacity = Math.random() * 0.5 + 0.1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(6,182,212,${this.opacity})`;
+        ctx.fill();
+      }
+    }
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(139,92,246,${0.08 * (1 - dist / 150)})`;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ── NAVIGATION ──
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelector(`.nav-pill[data-target="${id}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── DECISION TREE ──
+    const questions = [
+      {
+        q: "What excites you most about AI?",
+        options: [
+          { text: "Discovering new algorithms & theories", icon: "🔬", scores: { researcher: 3, mle: 1, prompt: 0, ethics: 1, policy: 0 } },
+          { text: "Building systems that people actually use", icon: "⚙️", scores: { researcher: 0, mle: 3, prompt: 2, ethics: 0, policy: 0 } },
+          { text: "Talking to AI and making it smarter", icon: "💬", scores: { researcher: 0, mle: 1, prompt: 3, ethics: 0, policy: 0 } },
+          { text: "Ensuring AI is fair and safe", icon: "⚖️", scores: { researcher: 1, mle: 0, prompt: 0, ethics: 3, policy: 2 } },
+          { text: "Shaping laws and policies around AI", icon: "🏛️", scores: { researcher: 0, mle: 0, prompt: 0, ethics: 1, policy: 3 } }
+        ]
+      },
+      {
+        q: "What's your strongest skill area?",
+        options: [
+          { text: "Math, statistics & research", icon: "📐", scores: { researcher: 3, mle: 2, prompt: 0, ethics: 1, policy: 0 } },
+          { text: "Coding & system architecture", icon: "💻", scores: { researcher: 1, mle: 3, prompt: 1, ethics: 0, policy: 0 } },
+          { text: "Writing, language & communication", icon: "✍️", scores: { researcher: 0, mle: 0, prompt: 3, ethics: 2, policy: 2 } },
+          { text: "Critical thinking & philosophy", icon: "🧠", scores: { researcher: 1, mle: 0, prompt: 0, ethics: 3, policy: 2 } },
+          { text: "Public speaking & advocacy", icon: "🎤", scores: { researcher: 0, mle: 0, prompt: 1, ethics: 1, policy: 3 } }
+        ]
+      },
+      {
+        q: "How do you prefer to work?",
+        options: [
+          { text: "Deep focus on unsolved problems", icon: "🕳️", scores: { researcher: 3, mle: 1, prompt: 0, ethics: 1, policy: 0 } },
+          { text: "Shipping products & iterating fast", icon: "🚀", scores: { researcher: 0, mle: 3, prompt: 2, ethics: 0, policy: 0 } },
+          { text: "Experimenting with language & models", icon: "🧪", scores: { researcher: 1, mle: 1, prompt: 3, ethics: 0, policy: 0 } },
+          { text: "Auditing, reviewing & advising", icon: "🔍", scores: { researcher: 0, mle: 0, prompt: 0, ethics: 3, policy: 2 } },
+          { text: "Collaborating across teams & sectors", icon: "🤝", scores: { researcher: 0, mle: 1, prompt: 0, ethics: 1, policy: 3 } }
+        ]
+      },
+      {
+        q: "What's your ideal work environment?",
+        options: [
+          { text: "University lab or research institute", icon: "🏫", scores: { researcher: 3, mle: 0, prompt: 0, ethics: 1, policy: 1 } },
+          { text: "Tech company or startup", icon: "🏢", scores: { researcher: 1, mle: 3, prompt: 2, ethics: 0, policy: 0 } },
+          { text: "Remote / freelance flexibility", icon: "🏠", scores: { researcher: 0, mle: 1, prompt: 3, ethics: 1, policy: 1 } },
+          { text: "NGO, think tank, or government", icon: "🌍", scores: { researcher: 0, mle: 0, prompt: 0, ethics: 2, policy: 3 } },
+          { text: "Consulting across industries", icon: "📊", scores: { researcher: 1, mle: 1, prompt: 1, ethics: 2, policy: 2 } }
+        ]
+      },
+      {
+        q: "How much formal education do you have (or plan to get)?",
+        options: [
+          { text: "PhD or pursuing one", icon: "🎓", scores: { researcher: 3, mle: 1, prompt: 0, ethics: 1, policy: 1 } },
+          { text: "Master's degree", icon: "📜", scores: { researcher: 2, mle: 2, prompt: 1, ethics: 1, policy: 1 } },
+          { text: "Bachelor's + bootcamps / self-taught", icon: "📖", scores: { researcher: 0, mle: 2, prompt: 3, ethics: 1, policy: 0 } },
+          { text: "Any degree + domain expertise", icon: "🧩", scores: { researcher: 0, mle: 0, prompt: 1, ethics: 2, policy: 2 } },
+          { text: "Law / Policy degree + tech interest", icon: "⚖️", scores: { researcher: 0, mle: 0, prompt: 0, ethics: 1, policy: 3 } }
+        ]
+      }
+    ];
+
+    const roleResults = {
+      researcher: { title: "AI Research Scientist", emoji: "🔬", desc: "You're built for the frontier. Your love of deep problems, mathematical rigor, and academic pursuit points to a research career. You'll design novel architectures, publish papers, and push the boundaries of what AI can do.", tags: ["Deep Learning", "Published Research", "PhD Track", "OpenAI / DeepMind / Academia"], color: "#06B6D4" },
+      mle: { title: "Machine Learning Engineer", emoji: "⚙️", desc: "You're the bridge between research and reality. You thrive on building systems that scale, optimizing pipelines, and seeing your code impact millions of users. Production AI is your playground.", tags: ["MLOps", "System Design", "Python / C++", "FAANG / Scale-ups"], color: "#8B5CF6" },
+      prompt: { title: "Prompt Engineer", emoji: "💬", desc: "You speak AI fluently. Your linguistic creativity, iterative mindset, and ability to coax the best from LLMs makes you invaluable. This is the fastest-growing niche in AI right now.", tags: ["LLM Tuning", "NLP", "Rapid Iteration", "Startups / AI Labs"], color: "#F43F5E" },
+      ethics: { title: "AI Ethics Specialist", emoji: "⚖️", desc: "You see what others miss. Your critical lens on bias, fairness, and societal impact is exactly what the AI industry desperately needs. You'll shape responsible AI practices.", tags: ["Fairness", "Bias Auditing", "Interdisciplinary", "Big Tech / NGOs"], color: "#10B981" },
+      policy: { title: "AI Policy Analyst", emoji: "🏛️", desc: "You operate at the intersection of technology and governance. Your ability to translate technical capabilities into policy frameworks will define how AI is regulated worldwide.", tags: ["Regulation", "Geopolitics", "Stakeholder Management", "Gov / Think Tanks / UN"], color: "#F59E0B" }
+    };
+
+    let currentQ = 0;
+    let scores = { researcher: 0, mle: 0, prompt: 0, ethics: 0, policy: 0 };
+
+    function initDecisionTree() {
+      currentQ = 0;
+      scores = { researcher: 0, mle: 0, prompt: 0, ethics: 0, policy: 0 };
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const bar = document.getElementById('progressBar');
+      bar.innerHTML = questions.map((_, i) =>
+        `<div class="progress-dot ${i < currentQ ? 'done' : i === currentQ ? 'active' : ''}"></div>`
+      ).join('');
+
+      const area = document.getElementById('questionArea');
+      if (currentQ >= questions.length) {
+        showResult();
+        return;
+      }
+      const q = questions[currentQ];
+      area.innerHTML = `
+        <div class="question-text">${q.q}</div>
+        <div class="options-grid">
+          ${q.options.map((opt, idx) => `
+            <button class="option-btn" onclick="selectOption(${idx})">
+              <span class="opt-icon">${opt.icon}</span>
+              <span>${opt.text}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectOption(idx) {
+      const opt = questions[currentQ].options[idx];
+      for (let k in opt.scores) scores[k] += opt.scores[k];
+      currentQ++;
+      renderQuestion();
+    }
+
+    function showResult() {
+      const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+      const r = roleResults[winner];
+      document.getElementById('questionArea').innerHTML = `
+        <div class="result-card">
+          <div class="result-emoji">${r.emoji}</div>
+          <div class="result-title" style="color:${r.color}">${r.title}</div>
+          <div class="result-desc">${r.desc}</div>
+          <div class="result-tags">
+            ${r.tags.map(t => `<span class="result-tag">${t}</span>`).join('')}
+          </div>
+          <div class="result-actions">
+            <button class="btn-primary" onclick="showSection('analyzer')">Analyze Skill Gap</button>
+            <button class="btn-secondary" onclick="initDecisionTree()">Retake Quiz</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('progressBar').innerHTML = questions.map(() => `<div class="progress-dot done"></div>`).join('');
+    }
+
+    initDecisionTree();
+
+    // ── SKILL GAP ANALYZER ──
+    const allSkills = [
+      { id: 'python', name: 'Python Programming', roles: ['researcher','mle','prompt','ethics'] },
+      { id: 'math', name: 'Linear Algebra & Calculus', roles: ['researcher','mle'] },
+      { id: 'dl', name: 'Deep Learning (PyTorch/TensorFlow)', roles: ['researcher','mle'] },
+      { id: 'nlp', name: 'Natural Language Processing', roles: ['researcher','mle','prompt'] },
+      { id: 'mlops', name: 'MLOps & Cloud (AWS/GCP/Azure)', roles: ['mle'] },
+      { id: 'system', name: 'System Design & Architecture', roles: ['mle'] },
+      { id: 'llm', name: 'LLM Fine-tuning & APIs', roles: ['mle','prompt'] },
+      { id: 'prompting', name: 'Advanced Prompt Engineering', roles: ['prompt'] },
+      { id: 'eval', name: 'Model Evaluation & Benchmarking', roles: ['researcher','prompt','ethics'] },
+      { id: 'philosophy', name: 'Ethics & Philosophy', roles: ['ethics','policy'] },
+      { id: 'bias', name: 'Bias Detection & Fairness', roles: ['ethics'] },
+      { id: 'regulation', name: 'AI Regulation & Policy', roles: ['policy','ethics'] },
+      { id: 'communication', name: 'Technical Communication', roles: ['prompt','ethics','policy'] },
+      { id: 'stats', name: 'Statistics & Probability', roles: ['researcher','mle','ethics'] },
+      { id: 'data', name: 'Data Engineering & SQL', roles: ['mle'] }
+    ];
+
+    const roleSkillRequirements = {
+      researcher: ['python','math','dl','nlp','eval','stats'],
+      mle: ['python','math','dl','nlp','mlops','system','llm','data','stats'],
+      prompt: ['python','nlp','llm','prompting','eval','communication'],
+      ethics: ['python','philosophy','bias','regulation','eval','communication','stats'],
+      policy: ['philosophy','regulation','communication','stats']
+    };
+
+    function renderSkills() {
+      const container = document.getElementById('skillsHave');
+      container.innerHTML = allSkills.map(s => `
+        <label class="skill-checkbox">
+          <input type="checkbox" value="${s.id}" onchange="analyzeGap()">
+          <span>${s.name}</span>
+        </label>
+      `).join('');
+    }
+    renderSkills();
+
+    function analyzeGap() {
+      const checked = Array.from(document.querySelectorAll('#skillsHave input:checked')).map(cb => cb.value);
+      const target = document.getElementById('targetRole').value;
+      const required = roleSkillRequirements[target];
+      const missing = required.filter(r => !checked.includes(r));
+      const results = document.getElementById('gapResults');
+
+      if (missing.length === 0) {
+        results.innerHTML = `
+          <h4>🎉 You're well-prepared!</h4>
+          <p style="color:var(--text-secondary);font-size:13px;">You have all the core skills for this role. Focus on building projects and networking.</p>
+        `;
+        return;
+      }
+
+      const priorityMap = { high: [], med: [], low: [] };
+      missing.forEach(m => {
+        const idx = required.indexOf(m);
+        if (idx < 2) priorityMap.high.push(m);
+        else if (idx < 5) priorityMap.med.push(m);
+        else priorityMap.low.push(m);
+      });
+
+      const skillNames = Object.fromEntries(allSkills.map(s => [s.id, s.name]));
+
+      results.innerHTML = `
+        <h4>🎯 Skills to Acquire (${missing.length} gaps)</h4>
+        ${priorityMap.high.length ? priorityMap.high.map(s => `<div class="gap-item"><span class="gap-priority priority-high">HIGH</span>${skillNames[s]}</div>`).join('') : ''}
+        ${priorityMap.med.length ? priorityMap.med.map(s => `<div class="gap-item"><span class="gap-priority priority-med">MED</span>${skillNames[s]}</div>`).join('') : ''}
+        ${priorityMap.low.length ? priorityMap.low.map(s => `<div class="gap-item"><span class="gap-priority priority-low">LOW</span>${skillNames[s]}</div>`).join('') : ''}
+      `;
+    }
+
+    // ── SALARY DATA ──
+    const salaryData = {
+      us: [
+        { role: "AI Research Scientist", range: "$180K – $450K", growth: "+28%", exp: "0–10+ yrs" },
+        { role: "ML Engineer", range: "$150K – $380K", growth: "+35%", exp: "0–8 yrs" },
+        { role: "Prompt Engineer", range: "$90K – $220K", growth: "+55%", exp: "0–3 yrs" },
+        { role: "AI Ethics Specialist", range: "$120K – $280K", growth: "+42%", exp: "2–7 yrs" },
+        { role: "AI Policy Analyst", range: "$100K – $240K", growth: "+38%", exp: "3–8 yrs" }
+      ],
+      eu: [
+        { role: "AI Research Scientist", range: "€80K – €180K", growth: "+22%", exp: "0–10+ yrs" },
+        { role: "ML Engineer", range: "€70K – €150K", growth: "+30%", exp: "0–8 yrs" },
+        { role: "Prompt Engineer", range: "€50K – €110K", growth: "+48%", exp: "0–3 yrs" },
+        { role: "AI Ethics Specialist", range: "€60K – €130K", growth: "+35%", exp: "2–7 yrs" },
+        { role: "AI Policy Analyst", range: "€55K – €120K", growth: "+32%", exp: "3–8 yrs" }
+      ],
+      in: [
+        { role: "AI Research Scientist", range: "₹25L – ₹80L", growth: "+35%", exp: "0–10+ yrs" },
+        { role: "ML Engineer", range: "₹15L – ₹55L", growth: "+40%", exp: "0–8 yrs" },
+        { role: "Prompt Engineer", range: "₹8L – ₹25L", growth: "+60%", exp: "0–3 yrs" },
+        { role: "AI Ethics Specialist", range: "₹12L – ₹35L", growth: "+45%", exp: "2–7 yrs" },
+        { role: "AI Policy Analyst", range: "₹10L – ₹30L", growth: "+38%", exp: "3–8 yrs" }
+      ],
+      remote: [
+        { role: "AI Research Scientist", range: "$140K – $350K", growth: "+25%", exp: "0–10+ yrs" },
+        { role: "ML Engineer", range: "$120K – $300K", growth: "+32%", exp: "0–8 yrs" },
+        { role: "Prompt Engineer", range: "$70K – $180K", growth: "+50%", exp: "0–3 yrs" },
+        { role: "AI Ethics Specialist", range: "$90K – $220K", growth: "+40%", exp: "2–7 yrs" },
+        { role: "AI Policy Analyst", range: "$80K – $200K", growth: "+36%", exp: "3–8 yrs" }
+      ]
+    };
+
+    function showSalaryRegion(region) {
+      document.querySelectorAll('.salary-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      const grid = document.getElementById('salaryGrid');
+      grid.innerHTML = salaryData[region].map(s => `
+        <div class="salary-card">
+          <div class="salary-role">${s.role}</div>
+          <div class="salary-range">${s.range}</div>
+          <div class="salary-meta">
+            <span class="growth-badge">📈 ${s.growth} growth</span>
+            <span>⏱️ ${s.exp}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    showSalaryRegion('us');
+
+    // ── RESOURCES ──
+    const resources = [
+      { type: 'series', typeLabel: 'NADI Series', title: 'Foundation of AI — Episode 1', desc: 'Start here. Understand what AI actually is, how it learns, and why it matters for your career.' },
+      { type: 'series', typeLabel: 'NADI Series', title: 'Deep Learning Demystified — Episode 3', desc: 'Neural networks explained without the jargon. Perfect for aspiring researchers and MLEs.' },
+      { type: 'series', typeLabel: 'NADI Series', title: 'Prompt Engineering Masterclass — Episode 5', desc: 'Advanced techniques for coaxing peak performance from LLMs. The prompt engineer bible.' },
+      { type: 'series', typeLabel: 'NADI Series', title: 'AI Ethics in Practice — Episode 7', desc: 'Real-world case studies on bias, fairness, and building responsible AI systems.' },
+      { type: 'course', typeLabel: 'External Course', title: 'Fast.ai Practical Deep Learning', desc: 'Top-down approach to deep learning. Code-first, theory-second. Free and industry-respected.' },
+      { type: 'course', typeLabel: 'External Course', title: 'CS224N: NLP with Deep Learning (Stanford)', desc: 'The gold standard NLP course. Essential for researchers and prompt engineers.' },
+      { type: 'book', typeLabel: 'Book', title: 'Designing Machine Learning Systems (Chip Huyen)', desc: 'The definitive guide to production ML. Every MLE should read this.' },
+      { type: 'book', typeLabel: 'Book', title: 'Weapons of Math Destruction (Cathy O\'Neil)', desc: 'Understand how algorithms can harm — a must-read for ethics and policy paths.' },
+      { type: 'tool', typeLabel: 'Tool', title: 'Hugging Face Transformers', desc: 'The open-source hub for LLMs. Learn by doing — fine-tune, deploy, and share models.' },
+      { type: 'tool', typeLabel: 'Tool', title: 'Weights & Biases', desc: 'Experiment tracking and model visualization. Critical for any serious ML workflow.' }
+    ];
+
+    document.getElementById('resourcesGrid').innerHTML = resources.map(r => `
+      <div class="resource-card">
+        <span class="resource-type type-${r.type}">${r.typeLabel}</span>
+        <h4>${r.title}</h4>
+        <p>${r.desc}</p>
+      </div>
+    `).join('');
+
+    // ── ROLE DETAIL POPUP ──
+    function showRoleDetail(role) {
+      const r = roleResults[role];
+      alert(`${r.emoji} ${r.title}\n\n${r.desc}\n\nKey tags: ${r.tags.join(', ')}\n\nHead to the Skill Gap Analyzer to see what you need to learn!`);
+    }
+  </script>
+</body>
+</html>
