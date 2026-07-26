@@ -13,10 +13,7 @@
 
   <title>NADI - AI Career Pathfinder</title>
 
-  <!-- PWA Manifest -->
   <link rel="manifest" href="manifest.json">
-
-  <!-- Icons -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="72x72" href="icon-72x72.png">
   <link rel="apple-touch-icon" sizes="96x96" href="icon-96x96.png">
@@ -27,7 +24,6 @@
   <link rel="apple-touch-icon" sizes="384x384" href="icon-384x384.png">
   <link rel="apple-touch-icon" sizes="512x512" href="icon-512x512.png">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -63,7 +59,6 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* HERO */
     .hero {
       position: relative;
       padding: 80px 24px 60px;
@@ -149,6 +144,12 @@
       -webkit-tap-highlight-color: transparent;
     }
     .btn-primary:hover, .btn-primary:active { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(6,182,212,0.3); }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
     .btn-secondary {
       padding: 14px 32px;
       background: transparent;
@@ -164,7 +165,6 @@
     }
     .btn-secondary:hover, .btn-secondary:active { background: var(--bg-elevated); border-color: var(--accent-violet); }
 
-    /* NAV */
     .nav-pills {
       display: flex;
       gap: 8px;
@@ -193,7 +193,6 @@
     .nav-pill:hover { background: var(--bg-elevated); color: var(--text-primary); }
     .nav-pill.active { background: var(--gradient-card); border-color: var(--accent-cyan); color: var(--accent-cyan); }
 
-    /* SECTIONS */
     .section { display: none; padding: 0 24px 60px; max-width: 1200px; margin: 0 auto; }
     .section.active { display: block; animation: fadeIn 0.5s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -250,16 +249,17 @@
     }
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: 1fr;
       gap: 12px;
+      margin-bottom: 28px;
     }
     .option-btn {
-      padding: 16px 20px;
+      padding: 18px 22px;
       background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      border-radius: 14px;
       color: var(--text-primary);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -267,11 +267,67 @@
       font-family: 'Inter', sans-serif;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       -webkit-tap-highlight-color: transparent;
     }
-    .option-btn:hover { background: rgba(6,182,212,0.08); border-color: var(--accent-cyan); transform: translateX(4px); }
-    .option-btn .opt-icon { font-size: 20px; }
+    .option-btn:hover {
+      background: rgba(6,182,212,0.08);
+      border-color: rgba(6,182,212,0.4);
+      transform: translateX(4px);
+    }
+    .option-btn.selected {
+      background: rgba(6,182,212,0.12);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(6,182,212,0.15);
+    }
+    .option-btn .opt-icon { font-size: 22px; }
+    .option-btn .check-mark {
+      margin-left: auto;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      color: transparent;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .check-mark {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: white;
+    }
+
+    .quiz-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quiz-actions .btn-primary {
+      flex: 1;
+      max-width: 200px;
+    }
+    .back-btn {
+      padding: 12px 20px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .back-btn:hover { color: var(--text-primary); border-color: var(--text-muted); }
+    .back-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .step-counter {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
     .result-card {
       text-align: center;
       padding: 20px 0;
@@ -377,7 +433,7 @@
     }
     .role-meta span { display: flex; align-items: center; gap: 4px; }
 
-    /* SKILL GAP ANALYZER */
+    /* SKILL GAP */
     .analyzer-container {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -451,7 +507,7 @@
     .priority-med { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
     .priority-low { background: rgba(16,185,129,0.15); color: var(--accent-emerald); }
 
-    /* SALARY DATA */
+    /* SALARY */
     .salary-tabs {
       display: flex;
       gap: 8px;
@@ -553,7 +609,6 @@
     .resource-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
     .resource-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
 
-    /* DISCLAIMER */
     .disclaimer {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -567,7 +622,6 @@
     }
     .disclaimer strong { color: var(--text-secondary); }
 
-    /* FOOTER */
     .footer {
       text-align: center;
       padding: 40px 24px;
@@ -612,7 +666,6 @@
     }
     .footer-links a:hover { color: var(--accent-cyan); }
 
-    /* PARTICLES CANVAS */
     #particles {
       position: fixed;
       top: 0; left: 0;
@@ -622,52 +675,12 @@
     }
     .nadi-app > * { position: relative; z-index: 1; }
 
-    /* RESPONSIVE */
     @media (max-width: 640px) {
       .hero { padding: 60px 16px 40px; }
       .decision-card { padding: 24px; }
       .section { padding: 0 16px 40px; }
-      .options-grid { grid-template-columns: 1fr; }
-      .nav-pills { padding-left: 12px; padding-right: 12px; }
-    }
-
-    /* Install prompt */
-    .install-prompt {
-      display: none;
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--bg-card);
-      border: 1px solid var(--accent-cyan);
-      border-radius: 16px;
-      padding: 16px 24px;
-      z-index: 1000;
-      box-shadow: 0 8px 32px rgba(6,182,212,0.2);
-      align-items: center;
-      gap: 16px;
-      animation: slideUp 0.4s ease;
-    }
-    @keyframes slideUp { from { transform: translateX(-50%) translateY(100px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
-    .install-prompt.show { display: flex; }
-    .install-prompt span { font-size: 14px; font-weight: 500; }
-    .install-prompt button {
-      padding: 8px 20px;
-      background: var(--accent-cyan);
-      border: none;
-      border-radius: 8px;
-      color: white;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-    }
-    .install-prompt .close-btn {
-      background: transparent;
-      color: var(--text-muted);
-      padding: 4px;
-      font-size: 18px;
-      line-height: 1;
+      .quiz-actions { flex-wrap: wrap; }
+      .quiz-actions .btn-primary { max-width: 100%; width: 100%; order: -1; }
     }
   </style>
 </head>
@@ -676,12 +689,8 @@
 
   <div class="nadi-app">
 
-    <!-- HERO -->
     <section class="hero">
-      <div class="hero-badge">
-        <span class="pulse"></span>
-        Live Career Intelligence
-      </div>
+      <div class="hero-badge"><span class="pulse"></span>Live Career Intelligence</div>
       <h1>NADI — <span class="gradient-text">AI Career Pathfinder</span></h1>
       <p class="hero-subtitle">Navigate from curiosity to career. Discover which AI role fits your brain, map your learning path, and close the gap between where you are and where the industry needs you.</p>
       <div class="hero-cta-row">
@@ -690,7 +699,6 @@
       </div>
     </section>
 
-    <!-- NAV -->
     <nav class="nav-pills">
       <button class="nav-pill active" data-target="finder" onclick="showSection('finder')">Role Finder</button>
       <button class="nav-pill" data-target="roles" onclick="showSection('roles')">Career Paths</button>
@@ -699,7 +707,6 @@
       <button class="nav-pill" data-target="resources" onclick="showSection('resources')">Resources</button>
     </nav>
 
-    <!-- SECTION: ROLE FINDER -->
     <section id="finder" class="section active">
       <div class="section-header">
         <h2>🎯 What AI Role Fits You?</h2>
@@ -711,7 +718,6 @@
       </div>
     </section>
 
-    <!-- SECTION: CAREER PATHS -->
     <section id="roles" class="section">
       <div class="section-header">
         <h2>🗺️ AI Career Landscape</h2>
@@ -722,51 +728,35 @@
           <div class="role-icon">🔬</div>
           <h3>AI Research Scientist</h3>
           <p>Pushes the frontier of AI through novel algorithms, deep learning theory, and academic publication. The architects of tomorrow's models.</p>
-          <div class="role-meta">
-            <span>📚 PhD preferred</span>
-            <span>⏱️ 5–8 yrs</span>
-          </div>
+          <div class="role-meta"><span>📚 PhD preferred</span><span>⏱️ 5–8 yrs</span></div>
         </div>
         <div class="role-card" onclick="showRoleDetail('mle')">
           <div class="role-icon">⚙️</div>
           <h3>Machine Learning Engineer</h3>
           <p>Brings models to production. Builds pipelines, optimizes inference, and ensures AI systems scale reliably in the real world.</p>
-          <div class="role-meta">
-            <span>📚 BS/MS</span>
-            <span>⏱️ 3–6 yrs</span>
-          </div>
+          <div class="role-meta"><span>📚 BS/MS</span><span>⏱️ 3–6 yrs</span></div>
         </div>
         <div class="role-card" onclick="showRoleDetail('prompt')">
           <div class="role-icon">💬</div>
           <h3>Prompt Engineer</h3>
           <p>Crafts the interface between humans and LLMs. Designs prompts, evaluates outputs, and tunes model behavior for specific tasks.</p>
-          <div class="role-meta">
-            <span>📚 Any background</span>
-            <span>⏱️ 1–3 yrs</span>
-          </div>
+          <div class="role-meta"><span>📚 Any background</span><span>⏱️ 1–3 yrs</span></div>
         </div>
         <div class="role-card" onclick="showRoleDetail('ethics')">
           <div class="role-icon">⚖️</div>
           <h3>AI Ethics Specialist</h3>
           <p>Evaluates fairness, bias, and societal impact. Ensures AI development aligns with human values and regulatory frameworks.</p>
-          <div class="role-meta">
-            <span>📚 Multi-disciplinary</span>
-            <span>⏱️ 3–5 yrs</span>
-          </div>
+          <div class="role-meta"><span>📚 Multi-disciplinary</span><span>⏱️ 3–5 yrs</span></div>
         </div>
         <div class="role-card" onclick="showRoleDetail('policy')">
           <div class="role-icon">🏛️</div>
           <h3>AI Policy Analyst</h3>
           <p>Shapes governance and regulation. Bridges technical capabilities with legal, social, and geopolitical implications of AI.</p>
-          <div class="role-meta">
-            <span>📚 Policy/Law + Tech</span>
-            <span>⏱️ 4–7 yrs</span>
-          </div>
+          <div class="role-meta"><span>📚 Policy/Law + Tech</span><span>⏱️ 4–7 yrs</span></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: SKILL GAP ANALYZER -->
     <section id="analyzer" class="section">
       <div class="section-header">
         <h2>📊 Skill Gap Analyzer</h2>
@@ -796,7 +786,6 @@
       </div>
     </section>
 
-    <!-- SECTION: SALARY DATA -->
     <section id="salary" class="section">
       <div class="section-header">
         <h2>💰 Salary & Growth Data</h2>
@@ -811,7 +800,6 @@
       <div class="salary-grid" id="salaryGrid"></div>
     </section>
 
-    <!-- SECTION: RESOURCES -->
     <section id="resources" class="section">
       <div class="section-header">
         <h2>📚 Learning Resources</h2>
@@ -820,12 +808,10 @@
       <div class="resources-grid" id="resourcesGrid"></div>
     </section>
 
-    <!-- DISCLAIMER -->
     <div class="disclaimer">
       <strong>⚠️ Disclaimer:</strong> NADI — AI Career Pathfinder is an educational and exploratory tool designed to help students and professionals navigate AI career options. All salary figures are aggregated estimates based on publicly available data (Glassdoor, Levels.fyi, LinkedIn Salary Insights) and may vary significantly by company, location, and individual negotiation. Career recommendations are algorithmic suggestions, not professional career counseling. Always verify current market conditions and consult with industry mentors before making major career decisions. This tool does not guarantee employment outcomes.
     </div>
 
-    <!-- FOOTER -->
     <footer class="footer">
       <div class="footer-brand">NADI</div>
       <div class="footer-tagline">Navigate. Analyze. Decide. Impact.</div>
@@ -843,15 +829,8 @@
 
   </div>
 
-  <!-- Install Prompt -->
-  <div class="install-prompt" id="installPrompt">
-    <span>📲 Add NADI to your home screen</span>
-    <button onclick="installApp()">Install</button>
-    <button class="close-btn" onclick="dismissInstall()">✕</button>
-  </div>
-
   <script>
-    // ── SERVICE WORKER REGISTRATION ──
+    // Service Worker Registration
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js')
@@ -860,34 +839,7 @@
       });
     }
 
-    // ── INSTALL PROMPT ──
-    let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      setTimeout(() => {
-        document.getElementById('installPrompt').classList.add('show');
-      }, 3000);
-    });
-
-    function installApp() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choice) => {
-          if (choice.outcome === 'accepted') {
-            console.log('NADI: User installed app');
-          }
-          deferredPrompt = null;
-          document.getElementById('installPrompt').classList.remove('show');
-        });
-      }
-    }
-
-    function dismissInstall() {
-      document.getElementById('installPrompt').classList.remove('show');
-    }
-
-    // ── PARTICLES ──
+    // Particles
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -905,8 +857,7 @@
         this.opacity = Math.random() * 0.5 + 0.1;
       }
       update() {
-        this.x += this.vx;
-        this.y += this.vy;
+        this.x += this.vx; this.y += this.vy;
         if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
         if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
       }
@@ -940,7 +891,7 @@
     }
     animateParticles();
 
-    // ── NAVIGATION ──
+    // Navigation
     function showSection(id) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
@@ -949,7 +900,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ── DECISION TREE ──
+    // Decision Tree with Selection + Next Button
     const questions = [
       {
         q: "What excites you most about AI?",
@@ -1013,10 +964,12 @@
 
     let currentQ = 0;
     let scores = { researcher: 0, mle: 0, prompt: 0, ethics: 0, policy: 0 };
+    let selectedOptionIndex = -1;
 
     function initDecisionTree() {
       currentQ = 0;
       scores = { researcher: 0, mle: 0, prompt: 0, ethics: 0, policy: 0 };
+      selectedOptionIndex = -1;
       renderQuestion();
     }
 
@@ -1034,22 +987,49 @@
       const q = questions[currentQ];
       area.innerHTML = `
         <div class="question-text">${q.q}</div>
-        <div class="options-grid">
+        <div class="options-grid" id="optionsGrid">
           ${q.options.map((opt, idx) => `
-            <button class="option-btn" onclick="selectOption(${idx})">
+            <button class="option-btn ${idx === selectedOptionIndex ? 'selected' : ''}" onclick="selectOption(${idx})" id="opt-${idx}">
               <span class="opt-icon">${opt.icon}</span>
               <span>${opt.text}</span>
+              <span class="check-mark">✓</span>
             </button>
           `).join('')}
+        </div>
+        <div class="quiz-actions">
+          <button class="back-btn" onclick="goBack()" ${currentQ === 0 ? 'disabled' : ''}>← Back</button>
+          <span class="step-counter">Question ${currentQ + 1} of ${questions.length}</span>
+          <button class="btn-primary" onclick="confirmSelection()" id="nextBtn" ${selectedOptionIndex === -1 ? 'disabled' : ''}>
+            ${currentQ === questions.length - 1 ? 'See Result →' : 'Next →'}
+          </button>
         </div>
       `;
     }
 
     function selectOption(idx) {
-      const opt = questions[currentQ].options[idx];
+      selectedOptionIndex = idx;
+      document.querySelectorAll('.option-btn').forEach((btn, i) => {
+        btn.classList.toggle('selected', i === idx);
+      });
+      const nextBtn = document.getElementById('nextBtn');
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function confirmSelection() {
+      if (selectedOptionIndex === -1) return;
+      const opt = questions[currentQ].options[selectedOptionIndex];
       for (let k in opt.scores) scores[k] += opt.scores[k];
       currentQ++;
+      selectedOptionIndex = -1;
       renderQuestion();
+    }
+
+    function goBack() {
+      if (currentQ > 0) {
+        currentQ--;
+        selectedOptionIndex = -1;
+        renderQuestion();
+      }
     }
 
     function showResult() {
@@ -1074,7 +1054,7 @@
 
     initDecisionTree();
 
-    // ── SKILL GAP ANALYZER ──
+    // Skill Gap Analyzer
     const allSkills = [
       { id: 'python', name: 'Python Programming', roles: ['researcher','mle','prompt','ethics'] },
       { id: 'math', name: 'Linear Algebra & Calculus', roles: ['researcher','mle'] },
@@ -1145,7 +1125,7 @@
       `;
     }
 
-    // ── SALARY DATA ──
+    // Salary Data
     const salaryData = {
       us: [
         { role: "AI Research Scientist", range: "$180K – $450K", growth: "+28%", exp: "0–10+ yrs" },
@@ -1194,7 +1174,7 @@
     }
     showSalaryRegion('us');
 
-    // ── RESOURCES ──
+    // Resources
     const resources = [
       { type: 'series', typeLabel: 'NADI Series', title: 'Foundation of AI — Episode 1', desc: 'Start here. Understand what AI actually is, how it learns, and why it matters for your career.' },
       { type: 'series', typeLabel: 'NADI Series', title: 'Deep Learning Demystified — Episode 3', desc: 'Neural networks explained without the jargon. Perfect for aspiring researchers and MLEs.' },
@@ -1203,7 +1183,7 @@
       { type: 'course', typeLabel: 'External Course', title: 'Fast.ai Practical Deep Learning', desc: 'Top-down approach to deep learning. Code-first, theory-second. Free and industry-respected.' },
       { type: 'course', typeLabel: 'External Course', title: 'CS224N: NLP with Deep Learning (Stanford)', desc: 'The gold standard NLP course. Essential for researchers and prompt engineers.' },
       { type: 'book', typeLabel: 'Book', title: 'Designing Machine Learning Systems (Chip Huyen)', desc: 'The definitive guide to production ML. Every MLE should read this.' },
-      { type: 'book', typeLabel: 'Book', title: 'Weapons of Math Destruction (Cathy O\'Neil)', desc: 'Understand how algorithms can harm — a must-read for ethics and policy paths.' },
+      { type: 'book', typeLabel: 'Book', title: "Weapons of Math Destruction (Cathy O'Neil)", desc: 'Understand how algorithms can harm — a must-read for ethics and policy paths.' },
       { type: 'tool', typeLabel: 'Tool', title: 'Hugging Face Transformers', desc: 'The open-source hub for LLMs. Learn by doing — fine-tune, deploy, and share models.' },
       { type: 'tool', typeLabel: 'Tool', title: 'Weights & Biases', desc: 'Experiment tracking and model visualization. Critical for any serious ML workflow.' }
     ];
@@ -1216,10 +1196,15 @@
       </div>
     `).join('');
 
-    // ── ROLE DETAIL POPUP ──
     function showRoleDetail(role) {
       const r = roleResults[role];
-      alert(`${r.emoji} ${r.title}\n\n${r.desc}\n\nKey tags: ${r.tags.join(', ')}\n\nHead to the Skill Gap Analyzer to see what you need to learn!`);
+      alert(`${r.emoji} ${r.title}
+
+${r.desc}
+
+Key tags: ${r.tags.join(', ')}
+
+Head to the Skill Gap Analyzer to see what you need to learn!`);
     }
   </script>
 </body>
